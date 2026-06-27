@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Edge-to-Edge Test</title>
+    <style>
+        /* Занулення дефолтних стилів */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Фірмовий темний колір для тесту */
+            --bg-color: #1a1a24;
+            --card-color: #252538;
+            --accent-color: #8ab4f8;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Хедер заходить ПІД шторку, але текст зміщується нижче за рахунок safe-area-inset-top */
+        header {
+            background-color: var(--card-color);
+            padding: 20px;
+            /* Динамічний відступ зверху під розмір шторки конкретного смартфона */
+            padding-top: calc(env(safe-area-inset-top) + 15px);
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .status-badge {
+            background: #10b981;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Футер заходить ПІД панель навігації, додаючи безпечний відступ знизу */
+        footer {
+            background-color: var(--card-color);
+            padding: 15px;
+            /* Динамічний відступ знизу під навігаційну смужку Android */
+            padding-bottom: calc(env(safe-area-inset-bottom) + 15px);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Edge-to-Edge Тест</h2>
+    </header>
+
+    <main>
+        <div class="status-badge">Тест активний</div>
+        <h1>Прозорі панелі активовані</h1>
+        <p>Якщо відкрити цю сторінку через PWA (або в Chrome у режимі застосунку), фон хедера має повністю залити зону шторки, а фон футера — зону нижньої смужки навігації.</p>
+    </main>
+
+    <footer>
+        <p>Нижня панель Android тепер поверх цього блоку</p>
+    </footer>
+
+</body>
+</html>
